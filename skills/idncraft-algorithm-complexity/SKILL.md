@@ -1,5 +1,5 @@
 ---
-name: algorithm-complexity
+name: idncraft-algorithm-complexity
 description: Use when evaluating algorithm complexity, data structures, scalability, database efficiency, or practical performance trade-offs during software planning, implementation, debugging, review, refactoring, or system design.
 ---
 

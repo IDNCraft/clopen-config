@@ -1,10 +1,5 @@
 [
   {
-    "slug": "algorithm-complexity",
-    "enabled": true,
-    "engines": []
-  },
-  {
     "slug": "antigravity-protocol",
     "enabled": true,
     "engines": []
@@ -126,6 +121,11 @@
   },
   {
     "slug": "idncraft-ai-visual-asset-director",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-algorithm-complexity",
     "enabled": true,
     "engines": []
   },
