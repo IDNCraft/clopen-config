@@ -1,0 +1,38 @@
+/* OCTA-AGENTIC Starfield Background */
+/* Usage: Add class "octa-starfield" to body or container */
+
+.octa-starfield {
+    position: relative;
+    background:
+        radial-gradient(1200px 500px at 50% 62%, rgba(37, 99, 235, .42), transparent 68%),
+        radial-gradient(900px 380px at 50% 58%, rgba(56, 120, 255, .28), transparent 70%),
+        linear-gradient(to bottom, #0b1a33 0%, #070b14 42%, #0b1a33 68%, #05070c 100%);
+    color: #f7fbff;
+}
+
+.octa-starfield::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .9;
+    background-image:
+        radial-gradient(1px 1px at 12% 22%, rgba(255, 255, 255, .7), transparent 60%),
+        radial-gradient(1px 1px at 28% 14%, rgba(255, 255, 255, .5), transparent 60%),
+        radial-gradient(1.5px 1.5px at 44% 26%, rgba(255, 255, 255, .6), transparent 60%),
+        radial-gradient(1px 1px at 62% 18%, rgba(255, 255, 255, .55), transparent 60%),
+        radial-gradient(1px 1px at 78% 30%, rgba(255, 255, 255, .5), transparent 60%),
+        radial-gradient(1.5px 1.5px at 88% 16%, rgba(255, 255, 255, .6), transparent 60%),
+        radial-gradient(1px 1px at 20% 48%, rgba(255, 255, 255, .35), transparent 60%),
+        radial-gradient(1px 1px at 70% 44%, rgba(255, 255, 255, .35), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+    background-size: auto, auto, auto, auto, auto, auto, auto, auto, 44px 44px, 44px 44px;
+    mask-image: linear-gradient(to bottom, black 62%, transparent 96%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.octa-starfield>* {
+    position: relative;
+    z-index: 1;
+}

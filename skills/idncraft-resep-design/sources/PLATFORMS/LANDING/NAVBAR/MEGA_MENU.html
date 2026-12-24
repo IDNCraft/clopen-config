@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar — Mega Menu | TRYLLE_AGENTIC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --canvas: oklab(0.1507 0.00091143 -0.00317164);
+            --surface: oklch(0.141 0.005 285.823);
+            --accent-blue: #0071e3;
+            --ship-green: oklch(0.627 0.194 149.214);
+            --text-1: oklch(0.985 0 0);
+            --text-2: oklch(0.705 0.015 286.067);
+        }
+
+        body {
+            background-color: var(--canvas);
+            color: var(--text-1);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── Navbar base ── */
+        .mega-nav {
+            background: rgba(26, 26, 28, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mega-nav.scrolled {
+            background: rgba(20, 20, 22, 0.95);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ── Nav links ── */
+        .nav-link {
+            color: var(--text-2);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link:hover {
+            color: var(--text-1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-link.active {
+            color: var(--text-1);
+        }
+
+        /* ── Dropdown trigger arrow ── */
+        .dropdown-arrow {
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 4px solid currentColor;
+            transition: transform 0.2s ease;
+        }
+
+        .dropdown-trigger.open .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* ── Mega dropdown ── */
+        .mega-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            width: 100vw;
+            max-width: 900px;
+            background: rgba(20, 20, 22, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .mega-dropdown.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ── Dropdown items ── */
+        .dropdown-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            transition: all 0.15s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .dropdown-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .dropdown-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-1);
+            margin-bottom: 2px;
+        }
+
+        .dropdown-desc {
+            font-size: 12px;
+            color: var(--text-2);
+            line-height: 1.4;
+        }
+
+        /* ── Buttons ── */
+        .btn-ship {
+            background: var(--ship-green);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+            color: var(--text-1);
+            transition: all 0.2s ease;
+        }
+
+        .btn-ship:hover {
+            opacity: 0.88;
+        }
+
+        /* ── Mobile menu ── */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #mobile-menu.open {
+            max-height: 600px;
+        }
+
+        .burger-line {
+            display: block;
+            width: 18px;
+            height: 1.5px;
+            background: var(--text-1);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .burger.open .burger-line:nth-child(1) {
+            transform: translateY(5px) rotate(45deg);
+        }
+
+        .burger.open .burger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.open .burger-line:nth-child(3) {
+            transform: translateY(-5px) rotate(-45deg);
+        }
+
+        .dummy-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dummy-section p {
+            color: var(--text-2);
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 mega-nav">
+
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold tracking-tight">TRYLLE</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10"
+                    style="color: var(--text-2);">
+                    AGENTIC
+                </span>
+            </div>
+
+            <!-- Nav links with dropdowns -->
+            <nav class="hidden lg:flex items-center gap-1">
+                <!-- Products dropdown -->
+                <div class="relative">
+                    <button class="nav-link dropdown-trigger" data-dropdown="products">
+                        Products
+                        <span class="dropdown-arrow"></span>
+                    </button>
+                    <div id="dropdown-products" class="mega-dropdown">
+                        <div class="grid grid-cols-3 gap-8">
+                            <div>
+                                <div class="text-[11px] font-mono uppercase tracking-wider mb-3"
+                                    style="color: var(--text-2);">Core Platform</div>
+                                <a href="#agent-engine" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:brain-thin" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">Agent Engine</div>
+                                        <div class="dropdown-desc">Autonomous code generation with Git worktree
+                                            isolation</div>
+                                    </div>
+                                </a>
+                                <a href="#swarm-orchestrator" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:graph" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">Swarm Orchestrator</div>
+                                        <div class="dropdown-desc">Coordinate multiple agents in parallel execution
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="#code-reviewer" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:git-pull-request" data-width="20"></span>
+                                    </div>
+                                    <div>
+                                        <div class="dropdown-title">Code Reviewer</div>
+                                        <div class="dropdown-desc">AI-powered pull request analysis and suggestions
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-mono uppercase tracking-wider mb-3"
+                                    style="color: var(--text-2);">Developer Tools</div>
+                                <a href="#cli" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:terminal-window" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">CLI</div>
+                                        <div class="dropdown-desc">Command-line interface for local development</div>
+                                    </div>
+                                </a>
+                                <a href="#vscode-extension" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:puzzle-piece" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">VS Code Extension</div>
+                                        <div class="dropdown-desc">Native IDE integration for seamless workflow</div>
+                                    </div>
+                                </a>
+                                <a href="#api" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:plugs-connected" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">API</div>
+                                        <div class="dropdown-desc">RESTful API for custom integrations</div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-mono uppercase tracking-wider mb-3"
+                                    style="color: var(--text-2);">Enterprise</div>
+                                <a href="#security" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:shield-check" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">Security</div>
+                                        <div class="dropdown-desc">SOC2 Type II compliant with air-gapped sandboxes
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="#compliance" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:certificate" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">Compliance</div>
+                                        <div class="dropdown-desc">GDPR, HIPAA, and enterprise audit trails</div>
+                                    </div>
+                                </a>
+                                <a href="#support" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:headset" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">Support</div>
+                                        <div class="dropdown-desc">24/7 dedicated support with SLA guarantees</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solutions dropdown -->
+                <div class="relative">
+                    <button class="nav-link dropdown-trigger" data-dropdown="solutions">
+                        Solutions
+                        <span class="dropdown-arrow"></span>
+                    </button>
+                    <div id="dropdown-solutions" class="mega-dropdown">
+                        <div class="grid grid-cols-2 gap-8">
+                            <div>
+                                <div class="text-[11px] font-mono uppercase tracking-wider mb-3"
+                                    style="color: var(--text-2);">By Team Size</div>
+                                <a href="#startups" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:rocket-launch" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">Startups</div>
+                                        <div class="dropdown-desc">Ship 10x faster with autonomous agents</div>
+                                    </div>
+                                </a>
+                                <a href="#scale-ups" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:trend-up" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">Scale-ups</div>
+                                        <div class="dropdown-desc">Scale engineering output without hiring</div>
+                                    </div>
+                                </a>
+                                <a href="#enterprise" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:buildings" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">Enterprise</div>
+                                        <div class="dropdown-desc">Enterprise-grade security and compliance</div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-mono uppercase tracking-wider mb-3"
+                                    style="color: var(--text-2);">By Use Case</div>
+                                <a href="#rapid-prototyping" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:zap" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">Rapid Prototyping</div>
+                                        <div class="dropdown-desc">From idea to MVP in hours, not weeks</div>
+                                    </div>
+                                </a>
+                                <a href="#legacy-modernization" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:arrows-clockwise" data-width="20"></span>
+                                    </div>
+                                    <div>
+                                        <div class="dropdown-title">Legacy Modernization</div>
+                                        <div class="dropdown-desc">Migrate old codebases with AI assistance</div>
+                                    </div>
+                                </a>
+                                <a href="#continuous-deployment" class="dropdown-item">
+                                    <div class="dropdown-icon"
+                                        style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                            class="iconify" data-icon="ph:infinity" data-width="20"></span></div>
+                                    <div>
+                                        <div class="dropdown-title">Continuous Deployment</div>
+                                        <div class="dropdown-desc">Automate your entire CI/CD pipeline</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#pricing" class="nav-link" data-link>Pricing</a>
+                <a href="#docs" class="nav-link" data-link>Docs</a>
+            </nav>
+
+            <!-- Right: CTA + Burger -->
+            <div class="flex items-center gap-3">
+                <button class="btn-ship px-4 py-1.5 rounded-lg text-xs font-semibold hidden sm:block">
+                    Get Started
+                </button>
+                <button id="burger-btn" class="burger lg:hidden flex flex-col gap-[4px] p-1" aria-label="Toggle menu">
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="lg:hidden">
+            <nav class="flex flex-col px-6 pb-4 gap-1 border-t border-white/5 pt-3">
+                <a href="#products" class="nav-link py-2.5" data-link>Products</a>
+                <a href="#solutions" class="nav-link py-2.5" data-link>Solutions</a>
+                <a href="#pricing" class="nav-link py-2.5" data-link>Pricing</a>
+                <a href="#docs" class="nav-link py-2.5" data-link>Docs</a>
+                <button class="btn-ship px-4 py-2 rounded-lg text-xs font-semibold mt-2">
+                    Get Started
+                </button>
+            </nav>
+        </div>
+
+    </header>
+
+    <section id="products" class="dummy-section">
+        <p>// section: Products</p>
+    </section>
+    <section id="solutions" class="dummy-section">
+        <p>// section: Solutions</p>
+    </section>
+    <section id="pricing" class="dummy-section">
+        <p>// section: Pricing</p>
+    </section>
+    <section id="docs" class="dummy-section">
+        <p>// section: Docs</p>
+    </section>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const burgerBtn = document.getElementById('burger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const dropdownTriggers = document.querySelectorAll('.dropdown-trigger');
+        const navLinks = document.querySelectorAll('[data-link]');
+
+        // Scroll state
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Mobile menu
+        burgerBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            burgerBtn.classList.toggle('open', isOpen);
+        });
+
+        // Dropdown hover
+        dropdownTriggers.forEach(trigger => {
+            const dropdownName = trigger.getAttribute('data-dropdown');
+            const dropdown = document.getElementById(`dropdown-${dropdownName}`);
+            const parent = trigger.closest('.relative');
+
+            parent.addEventListener('mouseenter', () => {
+                // Close all other dropdowns
+                document.querySelectorAll('.mega-dropdown').forEach(d => d.classList.remove('open'));
+                document.querySelectorAll('.dropdown-trigger').forEach(t => t.classList.remove('open'));
+                dropdown.classList.add('open');
+                trigger.classList.add('open');
+            });
+
+            parent.addEventListener('mouseleave', () => {
+                dropdown.classList.remove('open');
+                trigger.classList.remove('open');
+            });
+        });
+
+        // Nav link active state
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.forEach(l => l.classList.remove('active'));
+                const href = link.getAttribute('href');
+                document.querySelectorAll(`[data-link][href="${href}"]`).forEach(l => l.classList.add('active'));
+                mobileMenu.classList.remove('open');
+                burgerBtn.classList.remove('open');
+            });
+        });
+
+        // Scroll spy
+        const sections = document.querySelectorAll('section[id]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    document.querySelectorAll(`[data-link][href="#${entry.target.id}"]`).forEach(l => l.classList.add('active'));
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(s => observer.observe(s));
+    </script>
+
+</body>
+
+</html>

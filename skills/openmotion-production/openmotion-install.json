@@ -1,0 +1,8 @@
+{
+  "managedBy": "@openmotion/installer",
+  "installHome": "/Users/rust142/.local/share/openmotion",
+  "runtimeRoot": "/Users/rust142/.local/share/openmotion/apps/0.2.1-cb890dd00f9de235",
+  "version": "0.2.1",
+  "dataDirectory": "/Users/rust142/.local/share/openmotion/data",
+  "host": "agents"
+}

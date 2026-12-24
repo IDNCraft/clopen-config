@@ -1,0 +1,13 @@
+.env
+.env.*
+**/.env
+**/.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.p8
+*.der
+*.jks
+**/credentials*
+**/secrets*

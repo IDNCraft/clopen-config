@@ -1,0 +1,48 @@
+/* MATRIX_RAIN Background */
+/* Digital rain with falling characters */
+
+.matrix-rain {
+    position: relative;
+    background: #000000;
+    color: #00ff41;
+    overflow: hidden;
+}
+
+.matrix-rain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(0, 255, 65, 0.1) 20px, rgba(0, 255, 65, 0.1) 21px),
+        repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0, 255, 65, 0.05) 20px, rgba(0, 255, 65, 0.05) 21px);
+    mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+    animation: matrix-fall 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.matrix-rain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 60% 40% at 50% 50%, rgba(0, 255, 65, 0.15), transparent);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes matrix-fall {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+.matrix-rain>* {
+    position: relative;
+    z-index: 1;
+    color: #00ff41;
+}

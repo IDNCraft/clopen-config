@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar — Floating Glass | TRYLLE_AGENTIC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --canvas: oklab(0.1507 0.00091143 -0.00317164);
+      --surface: oklch(0.141 0.005 285.823);
+      --accent-blue: #0071e3;
+      --ship-green: oklch(0.627 0.194 149.214);
+      --text-1: oklch(0.985 0 0);
+      --text-2: oklch(0.705 0.015 286.067);
+      --text-4: oklch(0.705 0 0);
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--text-1);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── Navbar base ── */
+    .glass-nav {
+      background: rgba(26, 26, 28, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+      transition: background 0.3s ease, box-shadow 0.3s ease, top 0.3s ease;
+    }
+
+    /* Scrolled state — more opaque + tighter shadow */
+    .glass-nav.scrolled {
+      background: rgba(20, 20, 22, 0.92);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+        0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ── Nav links ── */
+    .nav-link {
+      color: var(--text-2);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+      transition: color 0.15s ease;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-link:hover {
+      color: var(--text-1);
+    }
+
+    .nav-link.active {
+      color: var(--text-1);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--accent-blue);
+      border-radius: 999px;
+    }
+
+    /* ── Buttons ── */
+    .btn-ship {
+      background: var(--ship-green);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
+        0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-ship:hover {
+      opacity: 0.88;
+    }
+
+    .btn-ship:active {
+      transform: scale(0.97);
+    }
+
+    /* ── Mobile menu ── */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+      opacity: 0;
+    }
+
+    #mobile-menu.open {
+      max-height: 300px;
+      opacity: 1;
+    }
+
+    /* Hamburger lines */
+    .burger-line {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--text-1);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    .burger.open .burger-line:nth-child(1) {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    .burger.open .burger-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .burger.open .burger-line:nth-child(3) {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    /* ── Dummy sections for scroll demo ── */
+    .dummy-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .dummy-section p {
+      color: var(--text-4);
+      font-size: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ================================================
+    NAVBAR — FLOATING GLASS
+    Platform  : LANDING
+    Style     : Floating pill, glassmorphism, fixed top
+    Tokens    : TRYLLE_AGENTIC Design System
+    Interaksi : scroll shrink, active link, mobile menu
+  ================================================ -->
+  <header id="navbar"
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-5xl z-50 rounded-2xl border border-white/10 glass-nav">
+
+    <!-- Top bar -->
+    <div class="flex items-center justify-between px-5 py-2.5">
+
+      <!-- Logo & Badge -->
+      <div class="flex items-center gap-3">
+        <span class="font-bold tracking-tight font-mono" style="color: var(--text-1);">TRYLLE</span>
+        <span
+          class="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-white/5 border border-white/5"
+          style="color: var(--text-4);">
+          HARDWARE MATRIX
+        </span>
+      </div>
+
+      <!-- Nav Links (desktop) -->
+      <nav class="hidden sm:flex items-center gap-6">
+        <a href="#architecture" class="nav-link active" data-link>Architecture</a>
+        <a href="#neural-bus" class="nav-link" data-link>Neural Bus</a>
+        <a href="#benchmarks" class="nav-link" data-link>Benchmarks</a>
+        <a href="#docs" class="nav-link" data-link>Docs</a>
+      </nav>
+
+      <!-- Right: CTA + Burger -->
+      <div class="flex items-center gap-3">
+        <button class="btn-ship px-3.5 py-1.5 rounded-full text-xs font-semibold border border-white/20"
+          style="color: var(--text-1);">
+          Pre-order
+        </button>
+        <!-- Hamburger (mobile) -->
+        <button id="burger-btn" class="burger sm:hidden flex flex-col gap-[4.5px] p-1" aria-label="Toggle menu">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu">
+      <nav class="flex flex-col px-5 pb-4 gap-1 border-t border-white/5 pt-3">
+        <a href="#architecture" class="nav-link py-2" data-link>Architecture</a>
+        <a href="#neural-bus" class="nav-link py-2" data-link>Neural Bus</a>
+        <a href="#benchmarks" class="nav-link py-2" data-link>Benchmarks</a>
+        <a href="#docs" class="nav-link py-2" data-link>Docs</a>
+      </nav>
+    </div>
+
+  </header>
+
+  <!-- ── Dummy sections for scroll & active link demo ── -->
+  <section id="architecture" class="dummy-section">
+    <p>// section: Architecture</p>
+  </section>
+  <section id="neural-bus" class="dummy-section">
+    <p>// section: Neural Bus</p>
+  </section>
+  <section id="benchmarks" class="dummy-section">
+    <p>// section: Benchmarks</p>
+  </section>
+  <section id="docs" class="dummy-section">
+    <p>// section: Docs</p>
+  </section>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.querySelectorAll('[data-link]');
+
+    // ── 1. Scroll: tighten navbar opacity on scroll ──
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ── 2. Hamburger toggle ──
+    burgerBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      burgerBtn.classList.toggle('open', isOpen);
+      navbar.classList.toggle('rounded-2xl', isOpen);
+      navbar.classList.toggle('rounded-full', !isOpen);
+    });
+
+    // ── 3. Active link on click ──
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        // Remove active from all links (both desktop + mobile)
+        navLinks.forEach(l => l.classList.remove('active'));
+        // Set active on every link matching the same href
+        const href = link.getAttribute('href');
+        document.querySelectorAll(`[data-link][href="${href}"]`)
+          .forEach(l => l.classList.add('active'));
+        // Close mobile menu on link click
+        mobileMenu.classList.remove('open');
+        burgerBtn.classList.remove('open');
+        navbar.classList.remove('rounded-2xl');
+        navbar.classList.add('rounded-full');
+      });
+    });
+
+    // ── 4. Active link on scroll (IntersectionObserver) ──
+    const sections = document.querySelectorAll('section[id]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          document.querySelectorAll(`[data-link][href="#${entry.target.id}"]`)
+            .forEach(l => l.classList.add('active'));
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(s => observer.observe(s));
+  </script>
+
+</body>
+
+</html>

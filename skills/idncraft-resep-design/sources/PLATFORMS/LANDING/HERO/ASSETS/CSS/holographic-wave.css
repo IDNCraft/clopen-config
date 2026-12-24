@@ -1,0 +1,63 @@
+/* HOLOGRAPHIC_WAVE Background */
+/* Flowing holographic waves with iridescent colors */
+
+.holographic-wave {
+    position: relative;
+    background: #05070c;
+    color: #f7fbff;
+    overflow: hidden;
+}
+
+.holographic-wave::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(45deg,
+            transparent 30%,
+            rgba(139, 92, 246, 0.3) 40%,
+            rgba(59, 130, 246, 0.3) 50%,
+            rgba(236, 72, 153, 0.3) 60%,
+            transparent 70%);
+    background-size: 200% 200%;
+    animation: holo-shift 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.holographic-wave::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(90deg,
+            transparent,
+            transparent 40px,
+            rgba(139, 92, 246, 0.1) 40px,
+            rgba(139, 92, 246, 0.1) 41px),
+        repeating-linear-gradient(0deg,
+            transparent,
+            transparent 40px,
+            rgba(59, 130, 246, 0.08) 40px,
+            rgba(59, 130, 246, 0.08) 41px);
+    mask-image: radial-gradient(ellipse 70% 50% at 50% 50%, black 30%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes holo-shift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.holographic-wave>* {
+    position: relative;
+    z-index: 1;
+}

@@ -1,0 +1,447 @@
+[
+  {
+    "slug": "algorithm-complexity",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "antigravity-protocol",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "brandkit",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "caveman",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "code-consistency",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "copywriting",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "deploy-to-vercel",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "design-it",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "design-taste-frontend",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "design-thinking",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "design-ux",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "favicon",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "feature-radar",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "feature-radar-archive",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "feature-radar-learn",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "feature-radar-ref",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "feature-radar-scan",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "feature-radar-validate",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "find-skills",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "fix",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "frontend-design",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "frontend-lighthouse",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "graphify",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "hallmark",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "i18n-localization",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-ai-visual-asset-director",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-backlog",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-commit",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-deps",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-discovery",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-flutter-perf",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-flutter-pro",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-flutter-refactor",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-flutter-security",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-github-issue",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-gitlab-issue",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-go-perf",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-go-pro",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-go-refactor",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-go-security",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-next-accessibility",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-next-deploy",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-next-perf",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-next-pro",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-next-refactor",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-next-security",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-next-seo",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-orchestrator",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-pr",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-prd-extract",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-release",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-release-notes",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-remotion-video-prompt",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-resep-design",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-review",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-seminar-proposal-skripsi",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-test",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-trello",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-website-mockup-prompt",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "idncraft-website-mockup-to-prompt",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "impeccable",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "interactive-portfolio",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "marketingskills",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "motion-design",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "openmotion-design",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "openmotion-director",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "openmotion-game",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "openmotion-media",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "openmotion-production",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "openmotion-recreate",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "openmotion-template-to-video",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "openmotion-video-to-template",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "pdf",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "plannotator-annotate",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "plannotator-last",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "plannotator-review",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "read-only-sql-investigation",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "redesign-skill",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "rust-anything",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "skillshare",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "superpowers-brainstorming",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "superpowers-grill-me",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "superpowers-requesting-code-review",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "superpowers-systematic-debugging",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "superpowers-verification-before-completion",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "superpowers-writing-plans",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "typescript-write",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "unslop",
+    "enabled": true,
+    "engines": []
+  },
+  {
+    "slug": "video-shotcraft",
+    "enabled": true,
+    "engines": []
+  }
+]

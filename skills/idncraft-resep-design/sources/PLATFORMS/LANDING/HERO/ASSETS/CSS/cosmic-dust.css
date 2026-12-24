@@ -1,0 +1,60 @@
+/* COSMIC_DUST Background */
+/* Deep space with twinkling stars and nebula clouds */
+
+.cosmic-dust {
+    position: relative;
+    background: radial-gradient(ellipse at center, #0b1a33 0%, #05070c 100%);
+    color: #f7fbff;
+    overflow: hidden;
+}
+
+.cosmic-dust::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 10% 15%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1px 1px at 25% 35%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 40% 20%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 55% 45%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1px 1px at 70% 25%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 85% 40%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1px 1px at 15% 60%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1px 1px at 30% 75%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 45% 85%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 60% 70%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1px 1px at 75% 80%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 90% 65%, rgba(255, 255, 255, 0.8), transparent);
+    animation: twinkle 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cosmic-dust::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 600px 400px at 20% 30%, rgba(168, 85, 247, 0.15), transparent),
+        radial-gradient(ellipse 500px 350px at 80% 70%, rgba(59, 130, 246, 0.12), transparent),
+        radial-gradient(ellipse 400px 300px at 50% 50%, rgba(236, 72, 153, 0.08), transparent);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.cosmic-dust>* {
+    position: relative;
+    z-index: 1;
+}

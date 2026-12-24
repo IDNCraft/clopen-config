@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar — Centered Logo | TRYLLE_AGENTIC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --canvas: oklab(0.1507 0.00091143 -0.00317164);
+            --surface: oklch(0.141 0.005 285.823);
+            --accent-blue: #0071e3;
+            --ship-green: oklch(0.627 0.194 149.214);
+            --text-1: oklch(0.985 0 0);
+            --text-2: oklch(0.705 0.015 286.067);
+        }
+
+        body {
+            background-color: var(--canvas);
+            color: var(--text-1);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── Navbar base ── */
+        .centered-nav {
+            background: rgba(26, 26, 28, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .centered-nav.scrolled {
+            background: rgba(20, 20, 22, 0.95);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ── Nav links ── */
+        .nav-link {
+            color: var(--text-2);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .nav-link:hover {
+            color: var(--text-1);
+        }
+
+        .nav-link.active {
+            color: var(--text-1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ── Logo ── */
+        .logo-center {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* ── Buttons ── */
+        .btn-ship {
+            background: var(--ship-green);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+            color: var(--text-1);
+            transition: all 0.2s ease;
+        }
+
+        .btn-ship:hover {
+            opacity: 0.88;
+        }
+
+        .btn-ship:active {
+            transform: scale(0.97);
+        }
+
+        /* ── Mobile menu ── */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #mobile-menu.open {
+            max-height: 350px;
+        }
+
+        .burger-line {
+            display: block;
+            width: 18px;
+            height: 1.5px;
+            background: var(--text-1);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .burger.open .burger-line:nth-child(1) {
+            transform: translateY(5px) rotate(45deg);
+        }
+
+        .burger.open .burger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.open .burger-line:nth-child(3) {
+            transform: translateY(-5px) rotate(-45deg);
+        }
+
+        .dummy-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dummy-section p {
+            color: var(--text-2);
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 centered-nav">
+
+        <div class="relative max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+
+            <!-- Left links -->
+            <nav class="hidden md:flex items-center gap-1 flex-1">
+                <a href="#features" class="nav-link active" data-link>Features</a>
+                <a href="#integrations" class="nav-link" data-link>Integrations</a>
+                <a href="#pricing" class="nav-link" data-link>Pricing</a>
+            </nav>
+
+            <!-- Center logo -->
+            <div class="flex-1 md:flex-none flex justify-center">
+                <span class="logo-center md:static md:transform-none">TRYLLE</span>
+            </div>
+
+            <!-- Right links + CTA -->
+            <div class="hidden md:flex items-center gap-1 flex-1 justify-end">
+                <a href="#docs" class="nav-link" data-link>Docs</a>
+                <a href="#blog" class="nav-link" data-link>Blog</a>
+                <button class="btn-ship px-4 py-1.5 rounded-lg text-xs font-semibold ml-2">
+                    Get Started
+                </button>
+            </div>
+
+            <!-- Mobile burger -->
+            <button id="burger-btn" class="burger md:hidden flex flex-col gap-[4px] p-1" aria-label="Toggle menu">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+
+        </div>
+
+        <div id="mobile-menu" class="md:hidden">
+            <nav class="flex flex-col px-6 pb-4 gap-1 border-t border-white/5 pt-3">
+                <a href="#features" class="nav-link py-2.5" data-link>Features</a>
+                <a href="#integrations" class="nav-link py-2.5" data-link>Integrations</a>
+                <a href="#pricing" class="nav-link py-2.5" data-link>Pricing</a>
+                <a href="#docs" class="nav-link py-2.5" data-link>Docs</a>
+                <a href="#blog" class="nav-link py-2.5" data-link>Blog</a>
+                <button class="btn-ship px-4 py-2 rounded-lg text-xs font-semibold mt-2">
+                    Get Started
+                </button>
+            </nav>
+        </div>
+
+    </header>
+
+    <section id="features" class="dummy-section">
+        <p>// section: Features</p>
+    </section>
+    <section id="integrations" class="dummy-section">
+        <p>// section: Integrations</p>
+    </section>
+    <section id="pricing" class="dummy-section">
+        <p>// section: Pricing</p>
+    </section>
+    <section id="docs" class="dummy-section">
+        <p>// section: Docs</p>
+    </section>
+    <section id="blog" class="dummy-section">
+        <p>// section: Blog</p>
+    </section>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const burgerBtn = document.getElementById('burger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('[data-link]');
+
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        burgerBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            burgerBtn.classList.toggle('open', isOpen);
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.forEach(l => l.classList.remove('active'));
+                const href = link.getAttribute('href');
+                document.querySelectorAll(`[data-link][href="${href}"]`).forEach(l => l.classList.add('active'));
+                mobileMenu.classList.remove('open');
+                burgerBtn.classList.remove('open');
+            });
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    document.querySelectorAll(`[data-link][href="#${entry.target.id}"]`).forEach(l => l.classList.add('active'));
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(s => observer.observe(s));
+    </script>
+
+</body>
+
+</html>

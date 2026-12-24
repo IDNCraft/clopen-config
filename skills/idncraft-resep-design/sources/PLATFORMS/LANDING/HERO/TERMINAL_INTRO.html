@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Intro Hero Demo — TRYLLE_AGENTIC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="ASSETS/CSS/holographic-wave.css">
+  <style>
+    :root {
+      --canvas: oklab(0.1507 0.00091143 -0.00317164);
+      --surface: oklch(0.141 0.005 285.823);
+      --ship-green: oklch(0.627 0.194 149.214);
+      --text-1: oklch(0.985 0 0);
+      --text-2: oklch(0.705 0.015 286.067);
+    }
+
+    body {
+      color: var(--text-1);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .specular-card {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-[#0071e3] selection:text-white holographic-wave">
+
+  <section class="relative min-h-screen w-full px-4 sm:px-6 lg:px-8 py-20 flex flex-col items-center justify-center">
+    <div class="max-w-4xl w-full mx-auto flex flex-col items-center text-center">
+
+      <!-- H1 Headline -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] leading-[1.1] text-white">
+        The command line for agentic workflows.
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="mt-5 text-base sm:text-lg text-neutral-400 font-[450] max-w-xl leading-relaxed">
+        A single binary to scaffold, isolate, test, and ship autonomous coding agents straight from your local terminal.
+      </p>
+
+      <!-- Terminal Window -->
+      <div class="mt-10 w-full rounded-[14px] border border-white/10 text-left overflow-hidden specular-card"
+        style="background: var(--surface);">
+
+        <!-- Terminal Header -->
+        <div class="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.02]">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+            <span class="ml-2 text-xs font-mono text-white/50">bash — trylle ship</span>
+          </div>
+          <button id="copyBtn"
+            onclick="navigator.clipboard.writeText('curl -fsSL https://trylle.sh/install | bash'); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-mono text-white/70 hover:text-white bg-white/5 hover:bg-white/10 transition border border-white/10">
+            Copy
+          </button>
+        </div>
+
+        <!-- Terminal Body -->
+        <div class="p-6 font-mono text-xs sm:text-sm leading-relaxed text-white/80 space-y-2 overflow-x-auto">
+          <div class="flex items-center gap-2 text-white">
+            <span class="text-[#0071e3] font-bold">$</span>
+            <span>curl -fsSL https://trylle.sh/install | bash</span>
+          </div>
+          <div class="text-white/40">> Downloading trylle v2.4.0 (darwin-arm64)... 100%</div>
+          <div class="text-white/40">> Verifying sha256 checksum: <span class="text-white/70">8f1a...c93b [OK]</span>
+          </div>
+          <div class="pt-2 text-white">
+            <span class="text-[#0071e3] font-bold">$</span>
+            <span>trylle init --agent swarm-lead</span>
+          </div>
+          <div class="text-white/60">> Git repository recognized: <span
+              class="text-white">git@github.com:acme/core.git</span></div>
+          <div class="text-white/60">> Branch isolated: <span class="text-blue-400">trylle/swarm-lead-sandbox</span>
+          </div>
+          <div class="flex items-center gap-2 pt-1 font-semibold text-emerald-400">
+            <span>[OK]</span>
+            <span>Agent swarm ready. Run `trylle prompt "fix memory leak"` to ship.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Pill Footer -->
+      <div class="mt-8 flex items-center gap-3 text-xs font-mono text-white/50">
+        <span>Works on macOS, Linux, and WSL2</span>
+        <span>•</span>
+        <a href="#quickstart" class="text-[#0071e3] hover:underline flex items-center gap-1">
+          Read 2-minute quickstart →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+
+</html>

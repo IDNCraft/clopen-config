@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Center Hero Demo — TRYLLE_AGENTIC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="ASSETS/CSS/neon-grid.css">
+  <style>
+    :root {
+      --canvas: oklab(0.1507 0.00091143 -0.00317164);
+      --surface: oklch(0.141 0.005 285.823);
+      --accent-blue: #0071e3;
+      --ship-green: oklch(0.627 0.194 149.214);
+      --text-1: oklch(0.985 0 0);
+      --text-2: oklch(0.705 0.015 286.067);
+      --text-4: oklch(0.705 0 0);
+    }
+
+    body {
+      color: var(--text-1);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .specular-card {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-ship {
+      background: var(--ship-green);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-glass {
+      background: oklab(0.999994 0.0000455678 0.0000200868 / 0.15);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-[#0071e3] selection:text-white neon-grid">
+
+  <section class="relative min-h-screen w-full px-4 sm:px-6 lg:px-8 py-20 flex flex-col items-center justify-center">
+    <div class="max-w-7xl w-full mx-auto flex flex-col items-center text-center">
+
+      <!-- H1 Headline -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] leading-[1.1] max-w-4xl text-white">
+        Mission-critical control plane for autonomous agents.
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="mt-5 text-base sm:text-lg max-w-2xl text-neutral-400 font-[450] leading-relaxed">
+        Deploy, observe, and debug distributed AI agent swarms in real time with deterministic Git worktrees and live
+        operational telemetry.
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <button
+          class="btn-ship px-5 py-2.5 text-sm font-medium text-white rounded-lg transition-transform active:scale-[0.98] border border-white/20">
+          Deploy Agent Cluster
+        </button>
+        <button
+          class="btn-glass px-5 py-2.5 text-sm font-medium text-white rounded-lg transition-colors hover:bg-white/[0.2] border border-white/10">
+          Explore Architecture Docs
+        </button>
+      </div>
+
+      <!-- Command Center Interface -->
+      <div class="mt-14 w-full max-w-5xl rounded-[14px] border border-white/10 text-left overflow-hidden specular-card"
+        style="background: var(--surface);">
+
+        <!-- Window Title Bar -->
+        <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+            <span class="ml-2 text-xs font-mono text-white/50">cluster-prod-east • p99 latency: 14ms</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-mono">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-white/80">HEALTHY</span>
+          </div>
+        </div>
+
+        <!-- 3-Column Telemetry Grid -->
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 text-xs font-mono">
+
+          <!-- Column 1: Agent Tree -->
+          <div class="p-5 space-y-3">
+            <div class="text-[11px] uppercase tracking-wider text-white/40 font-semibold">Active Workers</div>
+            <div class="flex items-center justify-between py-1.5 px-2.5 rounded bg-white/[0.02] border border-white/5">
+              <span class="text-white/90">agent-indexer-01</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded text-white bg-emerald-600">RUNNING</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 px-2.5 rounded bg-white/[0.02] border border-white/5">
+              <span class="text-white/90">agent-coder-04</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded text-blue-300 bg-blue-500/20">TESTING</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 px-2.5 rounded bg-white/[0.02] border border-white/5">
+              <span class="text-white/90">agent-reviewer-02</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded text-white/50 bg-white/10">IDLE</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Live Trace Log -->
+          <div class="p-5 space-y-2 bg-black/20">
+            <div class="text-[11px] uppercase tracking-wider text-white/40 font-semibold">Live Trace Stream</div>
+            <div class="text-white/70 space-y-1.5">
+              <p><span class="text-blue-400">$</span> git checkout -b feat/agentic-cache</p>
+              <p><span class="text-white/40">10:42:01</span> analyzing codebase dependencies...</p>
+              <p><span class="text-white/40">10:42:03</span> cargo build --release <span
+                  class="text-emerald-400">[OK]</span></p>
+              <p><span class="text-white/40">10:42:05</span> 48 tests passed (0 errors)</p>
+              <p class="text-emerald-400">✓ Pull request #104 ready for review</p>
+            </div>
+          </div>
+
+          <!-- Column 3: Metrics -->
+          <div class="p-5 space-y-3">
+            <div class="text-[11px] uppercase tracking-wider text-white/40 font-semibold">Node Telemetry</div>
+            <div>
+              <div class="flex justify-between text-white/60 mb-1">
+                <span>CPU Utilization</span>
+                <span class="text-white font-medium">24.8%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-[#0071e3]" style="width: 25%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-white/60 mb-1">
+                <span>Memory Pool</span>
+                <span class="text-white font-medium">1.4 GB / 8 GB</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-emerald-500" style="width: 18%;"></div>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-white/5 flex justify-between text-white/50">
+              <span>Uptime: 99.998%</span>
+              <span class="text-emerald-400 font-semibold">SOC2 Type II</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split Product Hero Demo — TRYLLE_AGENTIC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="ASSETS/CSS/octa-starfield.css">
+  <style>
+    :root {
+      --canvas: oklab(0.1507 0.00091143 -0.00317164);
+      --surface: oklch(0.141 0.005 285.823);
+      --accent-blue: #0071e3;
+      --ship-green: oklch(0.627 0.194 149.214);
+      --text-1: oklch(0.985 0 0);
+      --text-2: oklch(0.705 0.015 286.067);
+    }
+
+    body {
+      color: var(--text-1);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .specular-card {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-ship {
+      background: var(--ship-green);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-[#0071e3] selection:text-white octa-starfield">
+
+  <section class="relative min-h-screen w-full px-4 sm:px-6 lg:px-8 py-20 flex items-center justify-center">
+    <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+      <!-- Left Column: Copy & Actions -->
+      <div class="lg:col-span-6 flex flex-col items-start text-left">
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.035em] leading-[1.1] text-white">
+          Ship code directly from prompt to merged pull request.
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-neutral-400 font-[450] leading-relaxed max-w-xl">
+          Automate routine boilerplate, run integration tests in sandboxed worktrees, and review agentic pull requests
+          with cryptographic confidence.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <button
+            class="btn-ship px-5 py-2.5 text-sm font-medium text-white rounded-lg transition-transform active:scale-[0.98] border border-white/20">
+            Start Shipping Free
+          </button>
+          <button
+            class="px-5 py-2.5 text-sm font-medium text-white rounded-lg transition-colors hover:bg-white/[0.08] border border-white/10"
+            style="background: oklch(0.28 0 0);">
+            View Interactive Demo
+          </button>
+        </div>
+
+        <!-- Social Proof -->
+        <div class="mt-12 flex items-center gap-4 text-xs text-white/50 border-t border-white/10 pt-6 w-full">
+          <div class="flex -space-x-2">
+            <div
+              class="w-7 h-7 rounded-full border border-black bg-neutral-700 flex items-center justify-center text-[10px] text-white font-bold">
+              MK</div>
+            <div
+              class="w-7 h-7 rounded-full border border-black bg-neutral-600 flex items-center justify-center text-[10px] text-white font-bold">
+              JS</div>
+            <div
+              class="w-7 h-7 rounded-full border border-black bg-neutral-800 flex items-center justify-center text-[10px] text-white font-bold">
+              AL</div>
+          </div>
+          <span>Trusted by <strong class="text-white font-medium">4,200+ software engineers</strong> shipping production
+            code</span>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Product UI Diff Card -->
+      <div class="lg:col-span-6 w-full">
+        <div class="rounded-[14px] border border-white/10 specular-card overflow-hidden"
+          style="background: var(--surface);">
+
+          <!-- Window Title Bar -->
+          <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]/70"></span>
+              <span class="ml-2 text-xs font-mono text-white/60">src/engine/orchestrator.ts</span>
+            </div>
+            <span
+              class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-emerald-400 border border-emerald-500/20">PR
+              #89 • MERGEABLE</span>
+          </div>
+
+          <!-- Diff Inspection -->
+          <div class="p-5 font-mono text-xs leading-relaxed overflow-x-auto space-y-1">
+            <div class="text-white/40">// Autonomous refactor: optimize task scheduling</div>
+            <div class="text-white/70">export async function scheduleExecution(pipeline: Pipeline) {</div>
+            <div class="text-white/50 pl-4">const context = await buildSandboxWorktree();</div>
+            <div class="bg-red-500/10 text-red-300 pl-4 py-0.5 rounded -mx-2 px-2 border-l-2 border-red-500">
+              - const results = await legacySingleThreadRunner(pipeline);
+            </div>
+            <div
+              class="bg-emerald-500/10 text-emerald-300 pl-4 py-0.5 rounded -mx-2 px-2 border-l-2 border-emerald-500">
+              + const results = await parallelAgentSwarm(pipeline, { workers: 8 });
+            </div>
+            <div class="text-white/70 pl-4">return verifyChecksum(results);</div>
+            <div class="text-white/70">}</div>
+          </div>
+
+          <!-- CI Footer -->
+          <div
+            class="px-5 py-3 border-t border-white/10 bg-white/[0.01] flex items-center justify-between text-xs font-mono">
+            <div class="flex items-center gap-2 text-emerald-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>All 18 unit tests passed (0.14s)</span>
+            </div>
+            <button
+              class="px-3 py-1 rounded text-[11px] font-semibold text-white bg-[#0071e3] hover:bg-[#0071e3]/80 transition">
+              Inspect Branch
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+
+</html>

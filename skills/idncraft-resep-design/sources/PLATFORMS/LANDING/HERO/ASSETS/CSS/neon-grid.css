@@ -1,0 +1,55 @@
+/* NEON_GRID Background */
+/* Cyberpunk grid with glowing intersections */
+
+.neon-grid {
+    position: relative;
+    background: #0a0a0f;
+    color: #f7fbff;
+    overflow: hidden;
+}
+
+.neon-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(236, 72, 153, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(236, 72, 153, 0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.neon-grid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle 3px at 30px 30px, rgba(236, 72, 153, 0.8), transparent),
+        radial-gradient(circle 3px at 90px 30px, rgba(236, 72, 153, 0.8), transparent),
+        radial-gradient(circle 3px at 30px 90px, rgba(236, 72, 153, 0.8), transparent),
+        radial-gradient(circle 3px at 90px 90px, rgba(236, 72, 153, 0.8), transparent);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+    animation: grid-pulse 3s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes grid-pulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.neon-grid>* {
+    position: relative;
+    z-index: 1;
+}

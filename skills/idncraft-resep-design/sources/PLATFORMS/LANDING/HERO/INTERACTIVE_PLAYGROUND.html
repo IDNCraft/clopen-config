@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Playground Hero Demo — TRYLLE_AGENTIC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="ASSETS/CSS/liquid-chrome.css">
+  <style>
+    :root {
+      --canvas: oklab(0.1507 0.00091143 -0.00317164);
+      --surface: oklch(0.141 0.005 285.823);
+      --ship-green: oklch(0.627 0.194 149.214);
+      --text-1: oklch(0.985 0 0);
+      --text-2: oklch(0.705 0.015 286.067);
+    }
+
+    body {
+      color: var(--text-1);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .specular-card {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-ship {
+      background: var(--ship-green);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-[#0071e3] selection:text-white liquid-chrome">
+
+  <section class="relative min-h-screen w-full px-4 sm:px-6 lg:px-8 py-20 flex flex-col items-center justify-center">
+    <div class="max-w-6xl w-full mx-auto flex flex-col items-center text-center">
+
+      <!-- Headline & Sub -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] leading-[1.1] max-w-4xl text-white">
+        Test the agent engine right in your browser.
+      </h1>
+
+      <p class="mt-4 text-base sm:text-lg text-neutral-400 font-[450] max-w-2xl leading-relaxed">
+        Write a task prompt, click execute, and watch an isolated agent simulate a Git branch patch in milliseconds.
+      </p>
+
+      <!-- Playground Frame -->
+      <div class="mt-10 w-full rounded-[14px] border border-white/10 text-left overflow-hidden specular-card"
+        style="background: var(--surface);">
+
+        <!-- Header Controls -->
+        <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+          <div class="flex items-center gap-2">
+            <button class="px-3 py-1 rounded text-xs font-mono font-medium text-white bg-white/10">TypeScript</button>
+            <button
+              class="px-3 py-1 rounded text-xs font-mono text-white/50 hover:text-white transition">Python</button>
+            <button class="px-3 py-1 rounded text-xs font-mono text-white/50 hover:text-white transition">cURL</button>
+          </div>
+          <button id="runBtn" onclick="simulateRun()"
+            class="btn-ship px-3 py-1 rounded text-xs font-mono font-semibold text-white transition-transform active:scale-[0.98]">
+            ▶ Run Simulation
+          </button>
+        </div>
+
+        <!-- Split Editor & Output -->
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/10 font-mono text-xs leading-relaxed">
+
+          <!-- Code Editor Side -->
+          <div class="p-5 space-y-2 bg-black/10">
+            <div class="text-white/40">// 1. Define agent configuration</div>
+            <div class="text-blue-400">import { AgentSwarm } from '@trylle/core';</div>
+            <div class="text-white/80">const swarm = new AgentSwarm({</div>
+            <div class="text-white/60 pl-4">model: 'gemini-flash',</div>
+            <div class="text-white/60 pl-4">tools: ['git', 'shell', 'test'],</div>
+            <div class="text-white/60 pl-4">isolation: 'worktree-ephemeral'</div>
+            <div class="text-white/80">});</div>
+            <div class="pt-2 text-emerald-400">await swarm.ship({</div>
+            <div class="text-white/80 pl-4">prompt: 'optimize database queries on /api/orders'</div>
+            <div class="text-emerald-400">});</div>
+          </div>
+
+          <!-- Live Output Console -->
+          <div id="consoleLog" class="p-5 space-y-2 bg-black/30 text-white/70">
+            <div class="text-white/40">// Simulation Output Console</div>
+            <div class="text-white/60">> Ready for execution. Click 'Run Simulation' above.</div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Action Footer -->
+      <div class="mt-8 flex items-center gap-4">
+        <button
+          class="btn-ship px-5 py-2.5 text-sm font-medium text-white rounded-lg transition-transform active:scale-[0.98] border border-white/20">
+          Clone Playground Starter
+        </button>
+        <button
+          class="px-5 py-2.5 text-sm font-medium text-white rounded-lg border border-white/10 hover:bg-white/[0.08] transition"
+          style="background: oklch(0.28 0 0);">
+          View SDK on GitHub
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    function simulateRun() {
+      const log = document.getElementById('consoleLog');
+      log.innerHTML = `
+        <div class="text-white/40">// Simulation Output Console</div>
+        <div class="text-blue-400">> Initializing sandbox worktree 'trylle-run-41'...</div>
+        <div class="text-white/60">> Analyzing AST on /api/orders.ts...</div>
+        <div class="text-emerald-400">> Indexed 4 query hotspots. Adding Redis cache layer.</div>
+        <div class="text-white/80">> Running integration tests: PASS (14/14 in 0.08s)</div>
+        <div class="text-emerald-400 font-bold">✓ PR #42 created: "perf: add redis cache to orders endpoint"</div>
+      `;
+    }
+  </script>
+
+</body>
+
+</html>

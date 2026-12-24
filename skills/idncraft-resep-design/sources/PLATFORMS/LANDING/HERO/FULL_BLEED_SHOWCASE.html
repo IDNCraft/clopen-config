@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Bleed Showcase Hero Demo — TRYLLE_AGENTIC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="ASSETS/CSS/cosmic-dust.css">
+  <style>
+    :root {
+      --canvas: oklab(0.1507 0.00091143 -0.00317164);
+      --surface: oklch(0.141 0.005 285.823);
+      --ship-green: oklch(0.627 0.194 149.214);
+      --text-1: oklch(0.985 0 0);
+      --text-2: oklch(0.705 0.015 286.067);
+    }
+
+    body {
+      color: var(--text-1);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass-nav {
+      background: rgba(26, 26, 28, 0.75);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-ship {
+      background: var(--ship-green);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-glass {
+      background: oklab(0.999994 0.0000455678 0.0000200868 / 0.15);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+    }
+  </style>
+</head>
+
+<body
+  class="antialiased selection:bg-[#0071e3] selection:text-white cosmic-dust relative min-h-screen overflow-x-hidden flex flex-col justify-between">
+
+  <!-- Navbar: see PLATFORMS/LANDING/NAVBAR/FLOATING_GLASS.html -->
+
+  <!-- Ambient 3D / Canvas Backdrop Simulation -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40">
+    <div class="w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-blue-600/30 to-emerald-500/20 blur-[120px]">
+    </div>
+    <div class="absolute w-[400px] h-[300px] border border-white/10 rounded-3xl rotate-12 -translate-y-10 shadow-2xl">
+    </div>
+    <div
+      class="absolute w-[420px] h-[320px] border border-emerald-500/20 rounded-3xl -rotate-6 translate-y-6 shadow-2xl">
+    </div>
+  </div>
+
+  <!-- Bottom Centered Hero Content -->
+  <main
+    class="relative z-10 w-full px-4 sm:px-6 lg:px-8 pt-48 pb-20 max-w-4xl mx-auto flex flex-col items-center text-center my-auto">
+
+    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] leading-[1.05] text-white">
+      The hardware engine for autonomous agent swarms.
+    </h1>
+
+    <p class="mt-6 text-base sm:text-lg text-neutral-400 font-[450] max-w-xl leading-relaxed">
+      Milled aerospace aluminum. Dedicated neural interconnect bus. 100Gbps air-gapped sandboxes engineered specifically
+      to run code agents locally.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <button
+        class="btn-ship px-6 py-3 text-sm font-semibold text-white rounded-lg transition-transform active:scale-[0.98] border border-white/20">
+        Reserve Unit Batch 01
+      </button>
+      <button
+        class="btn-glass px-6 py-3 text-sm font-semibold text-white rounded-lg transition-colors hover:bg-white/[0.2] border border-white/10">
+        Inspect Hardware Specs
+      </button>
+    </div>
+
+  </main>
+
+  <footer class="relative z-10 w-full text-center py-6 text-xs font-mono text-white/40 border-t border-white/5">
+    Ships Q4 2026 • Limited First Production Run of 500 Units
+  </footer>
+
+</body>
+
+</html>

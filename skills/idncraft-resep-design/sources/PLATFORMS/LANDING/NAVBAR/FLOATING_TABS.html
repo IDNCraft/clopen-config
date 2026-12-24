@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar — Floating Tabs | TRYLLE_AGENTIC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --canvas: oklab(0.1507 0.00091143 -0.00317164);
+            --surface: oklch(0.141 0.005 285.823);
+            --accent-blue: #0071e3;
+            --ship-green: oklch(0.627 0.194 149.214);
+            --text-1: oklch(0.985 0 0);
+            --text-2: oklch(0.705 0.015 286.067);
+        }
+
+        body {
+            background-color: var(--canvas);
+            color: var(--text-1);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── Navbar base ── */
+        .tabs-nav {
+            background: rgba(26, 26, 28, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .tabs-nav.scrolled {
+            background: rgba(20, 20, 22, 0.92);
+        }
+
+        /* ── Tab links ── */
+        .tab-link {
+            color: var(--text-2);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .tab-link:hover {
+            color: var(--text-1);
+        }
+
+        .tab-link.active {
+            color: var(--text-1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ── Dropdown ── */
+        .dropdown-container {
+            position: relative;
+        }
+
+        .dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-arrow {
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 4px solid currentColor;
+            transition: transform 0.2s ease;
+        }
+
+        .dropdown-trigger.open .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            min-width: 200px;
+            background: rgba(20, 20, 22, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .dropdown-menu.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--text-2);
+            font-size: 13px;
+            transition: all 0.15s ease;
+        }
+
+        .dropdown-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-1);
+        }
+
+        .dropdown-link-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        /* ── Buttons ── */
+        .btn-ship {
+            background: var(--ship-green);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+            color: var(--text-1);
+            transition: all 0.2s ease;
+        }
+
+        .btn-ship:hover {
+            opacity: 0.88;
+        }
+
+        /* ── Mobile menu ── */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #mobile-menu.open {
+            max-height: 400px;
+        }
+
+        .burger-line {
+            display: block;
+            width: 18px;
+            height: 1.5px;
+            background: var(--text-1);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .burger.open .burger-line:nth-child(1) {
+            transform: translateY(5px) rotate(45deg);
+        }
+
+        .burger.open .burger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.open .burger-line:nth-child(3) {
+            transform: translateY(-5px) rotate(-45deg);
+        }
+
+        .dummy-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dummy-section p {
+            color: var(--text-2);
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <header id="navbar" class="fixed top-5 left-1/2 -translate-x-1/2 w-[94%] max-w-4xl z-50 rounded-full tabs-nav">
+
+        <div class="flex items-center justify-between px-3 py-2">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-2 pl-3">
+                <span class="text-sm font-bold tracking-tight">TRYLLE</span>
+            </div>
+
+            <!-- Tab links with dropdown -->
+            <nav class="hidden sm:flex items-center gap-1">
+                <a href="#overview" class="tab-link active" data-link>Overview</a>
+
+                <!-- Features dropdown -->
+                <div class="dropdown-container">
+                    <button class="tab-link dropdown-trigger" data-dropdown="features">
+                        Features
+                        <span class="dropdown-arrow"></span>
+                    </button>
+                    <div id="dropdown-features" class="dropdown-menu">
+                        <a href="#agent-engine" class="dropdown-link">
+                            <div class="dropdown-link-icon"
+                                style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                    class="iconify" data-icon="ph:brain-thin" data-width="16"></span></div>
+                            Agent Engine
+                        </a>
+                        <a href="#swarm-mode" class="dropdown-link">
+                            <div class="dropdown-link-icon"
+                                style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                    class="iconify" data-icon="ph:graph" data-width="16"></span></div>
+                            Swarm Mode
+                        </a>
+                        <a href="#code-review" class="dropdown-link">
+                            <div class="dropdown-link-icon"
+                                style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                    class="iconify" data-icon="ph:git-pull-request" data-width="16"></span></div>
+                            Code Review
+                        </a>
+                        <a href="#worktrees" class="dropdown-link">
+                            <div class="dropdown-link-icon"
+                                style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                    class="iconify" data-icon="ph:git-branch" data-width="16"></span></div>
+                            Git Worktrees
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Resources dropdown -->
+                <div class="dropdown-container">
+                    <button class="tab-link dropdown-trigger" data-dropdown="resources">
+                        Resources
+                        <span class="dropdown-arrow"></span>
+                    </button>
+                    <div id="dropdown-resources" class="dropdown-menu">
+                        <a href="#docs" class="dropdown-link">
+                            <div class="dropdown-link-icon"
+                                style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                    class="iconify" data-icon="ph:book-open-text" data-width="16"></span></div>
+                            Documentation
+                        </a>
+                        <a href="#api" class="dropdown-link">
+                            <div class="dropdown-link-icon"
+                                style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                    class="iconify" data-icon="ph:plugs-connected" data-width="16"></span></div>
+                            API Reference
+                        </a>
+                        <a href="#blog" class="dropdown-link">
+                            <div class="dropdown-link-icon"
+                                style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                    class="iconify" data-icon="ph:newspaper-clipping" data-width="16"></span></div>
+                            Blog
+                        </a>
+                        <a href="#community" class="dropdown-link">
+                            <div class="dropdown-link-icon"
+                                style="background: rgba(255, 255, 255, 0.08); color: var(--text-1);"><span
+                                    class="iconify" data-icon="ph:users-three" data-width="16"></span></div>
+                            Community
+                        </a>
+                    </div>
+                </div>
+
+                <a href="#pricing" class="tab-link" data-link>Pricing</a>
+            </nav>
+
+            <!-- Right: CTA + Burger -->
+            <div class="flex items-center gap-2">
+                <button class="btn-ship px-4 py-1.5 rounded-full text-xs font-semibold hidden sm:block">
+                    Get Started
+                </button>
+                <button id="burger-btn" class="burger sm:hidden flex flex-col gap-[4px] p-2" aria-label="Toggle menu">
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="sm:hidden">
+            <nav class="flex flex-col px-4 pb-4 gap-1 border-t border-white/5 pt-3">
+                <a href="#overview" class="tab-link py-2.5" data-link>Overview</a>
+                <a href="#features" class="tab-link py-2.5" data-link>Features</a>
+                <a href="#resources" class="tab-link py-2.5" data-link>Resources</a>
+                <a href="#pricing" class="tab-link py-2.5" data-link>Pricing</a>
+                <button class="btn-ship px-4 py-2 rounded-full text-xs font-semibold mt-2">
+                    Get Started
+                </button>
+            </nav>
+        </div>
+
+    </header>
+
+    <section id="overview" class="dummy-section">
+        <p>// section: Overview</p>
+    </section>
+    <section id="features" class="dummy-section">
+        <p>// section: Features</p>
+    </section>
+    <section id="resources" class="dummy-section">
+        <p>// section: Resources</p>
+    </section>
+    <section id="pricing" class="dummy-section">
+        <p>// section: Pricing</p>
+    </section>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const burgerBtn = document.getElementById('burger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const dropdownTriggers = document.querySelectorAll('.dropdown-trigger');
+        const navLinks = document.querySelectorAll('[data-link]');
+
+        // Scroll state
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Mobile menu
+        burgerBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            burgerBtn.classList.toggle('open', isOpen);
+        });
+
+        // Dropdown hover
+        dropdownTriggers.forEach(trigger => {
+            const dropdownName = trigger.getAttribute('data-dropdown');
+            const dropdown = document.getElementById(`dropdown-${dropdownName}`);
+            const parent = trigger.closest('.dropdown-container');
+
+            parent.addEventListener('mouseenter', () => {
+                // Close all other dropdowns
+                document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('open'));
+                document.querySelectorAll('.dropdown-trigger').forEach(t => t.classList.remove('open'));
+                dropdown.classList.add('open');
+                trigger.classList.add('open');
+            });
+
+            parent.addEventListener('mouseleave', () => {
+                dropdown.classList.remove('open');
+                trigger.classList.remove('open');
+            });
+        });
+
+        // Nav link active state
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.forEach(l => l.classList.remove('active'));
+                const href = link.getAttribute('href');
+                document.querySelectorAll(`[data-link][href="${href}"]`).forEach(l => l.classList.add('active'));
+                mobileMenu.classList.remove('open');
+                burgerBtn.classList.remove('open');
+            });
+        });
+
+        // Scroll spy
+        const sections = document.querySelectorAll('section[id]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    document.querySelectorAll(`[data-link][href="#${entry.target.id}"]`).forEach(l => l.classList.add('active'));
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(s => observer.observe(s));
+    </script>
+
+</body>
+
+</html>

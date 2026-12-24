@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimal Statement Hero Demo — TRYLLE_AGENTIC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="ASSETS/CSS/matrix-rain.css">
+  <style>
+    :root {
+      --canvas: oklab(0.1507 0.00091143 -0.00317164);
+      --ship-green: oklch(0.627 0.194 149.214);
+      --text-1: oklch(0.985 0 0);
+      --text-2: oklch(0.705 0.015 286.067);
+    }
+
+    body {
+      color: var(--text-1);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .btn-ship {
+      background: var(--ship-green);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+
+<body
+  class="antialiased selection:bg-[#00ff41] selection:text-black matrix-rain flex items-center justify-center min-h-screen">
+
+  <section class="relative w-full px-4 sm:px-6 lg:px-8 py-20 flex flex-col items-center justify-center text-center">
+    <div class="max-w-3xl w-full mx-auto flex flex-col items-center">
+
+      <!-- Clean Headline -->
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] leading-[1.08] text-white">
+        Git for agents.<br>
+        Ship code while you sleep.
+      </h1>
+
+      <!-- Body -->
+      <p class="mt-6 text-lg sm:text-xl text-neutral-400 font-[450] max-w-xl leading-relaxed">
+        Connect your repository. Specify your issue. Let autonomous agents deliver tested, production-ready pull
+        requests directly to your CI.
+      </p>
+
+      <!-- Input Form -->
+      <form onsubmit="event.preventDefault(); alert('Invite requested!')"
+        class="mt-10 w-full max-w-md flex flex-col sm:flex-row gap-2">
+        <input type="email" placeholder="engineer@company.com" required
+          class="flex-1 px-4 py-3 rounded-lg text-sm bg-neutral-900 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-[#0071e3] focus:ring-1 focus:ring-[#0071e3] transition shadow-inner font-mono"
+          style="background: oklch(0.217 0 0);">
+        <button type="submit"
+          class="btn-ship px-6 py-3 text-sm font-semibold text-white rounded-lg transition-transform active:scale-[0.98] border border-white/20 whitespace-nowrap">
+          Request Access
+        </button>
+      </form>
+
+      <!-- Micro Note -->
+      <div class="mt-6 text-xs text-white/40 font-mono">
+        Instant GitHub integration • No credit card required
+      </div>
+
+    </div>
+  </section>
+
+</body>
+
+</html>

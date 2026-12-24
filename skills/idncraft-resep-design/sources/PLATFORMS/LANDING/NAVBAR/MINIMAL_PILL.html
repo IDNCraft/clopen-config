@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar — Minimal Pill | TRYLLE_AGENTIC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --canvas: oklab(0.1507 0.00091143 -0.00317164);
+            --surface: oklch(0.141 0.005 285.823);
+            --accent-blue: #0071e3;
+            --ship-green: oklch(0.627 0.194 149.214);
+            --text-1: oklch(0.985 0 0);
+            --text-2: oklch(0.705 0.015 286.067);
+            --text-4: oklch(0.705 0 0);
+        }
+
+        body {
+            background-color: var(--canvas);
+            color: var(--text-1);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── Navbar base ── */
+        .pill-nav {
+            background: rgba(26, 26, 28, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pill-nav.scrolled {
+            background: rgba(20, 20, 22, 0.92);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ── Nav links ── */
+        .nav-link {
+            color: var(--text-2);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: all 0.2s ease;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .nav-link:hover {
+            color: var(--text-1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-link.active {
+            color: var(--text-1);
+            background: rgba(0, 113, 227, 0.15);
+        }
+
+        /* ── Logo ── */
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--ship-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--ship-green);
+        }
+
+        /* ── Buttons ── */
+        .btn-minimal {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-1);
+            transition: all 0.2s ease;
+        }
+
+        .btn-minimal:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--ship-green);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+            color: var(--text-1);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.88;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        /* ── Mobile menu ── */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #mobile-menu.open {
+            max-height: 300px;
+        }
+
+        /* Hamburger */
+        .burger-line {
+            display: block;
+            width: 18px;
+            height: 1.5px;
+            background: var(--text-1);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .burger.open .burger-line:nth-child(1) {
+            transform: translateY(5px) rotate(45deg);
+        }
+
+        .burger.open .burger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.open .burger-line:nth-child(3) {
+            transform: translateY(-5px) rotate(-45deg);
+        }
+
+        /* ── Dummy sections ── */
+        .dummy-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .dummy-section p {
+            color: var(--text-4);
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- ================================================
+    NAVBAR — MINIMAL PILL
+    Platform  : LANDING
+    Style     : Ultra-minimal floating pill
+    Tokens    : Clean dark theme
+    Interaksi : subtle hover states
+  ================================================ -->
+    <header id="navbar" class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-4xl z-50 rounded-full pill-nav">
+
+        <!-- Top bar -->
+        <div class="flex items-center justify-between px-5 py-3">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-2.5">
+                <div class="logo-dot"></div>
+                <span class="text-sm font-semibold tracking-wide">MINIMAL</span>
+            </div>
+
+            <!-- Nav Links (desktop) -->
+            <nav class="hidden sm:flex items-center gap-1">
+                <a href="#features" class="nav-link active" data-link>Features</a>
+                <a href="#pricing" class="nav-link" data-link>Pricing</a>
+                <a href="#about" class="nav-link" data-link>About</a>
+                <a href="#contact" class="nav-link" data-link>Contact</a>
+            </nav>
+
+            <!-- Right: CTA + Burger -->
+            <div class="flex items-center gap-3">
+                <button class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold hidden sm:block">
+                    Get Started
+                </button>
+                <!-- Hamburger (mobile) -->
+                <button id="burger-btn" class="burger sm:hidden flex flex-col gap-[4px] p-1" aria-label="Toggle menu">
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="sm:hidden">
+            <nav class="flex flex-col px-5 pb-4 gap-1 border-t border-white/5 pt-3">
+                <a href="#features" class="nav-link py-2.5" data-link>Features</a>
+                <a href="#pricing" class="nav-link py-2.5" data-link>Pricing</a>
+                <a href="#about" class="nav-link py-2.5" data-link>About</a>
+                <a href="#contact" class="nav-link py-2.5" data-link>Contact</a>
+                <button class="btn-primary px-4 py-2 rounded-full text-xs font-semibold mt-2 sm:hidden">
+                    Get Started
+                </button>
+            </nav>
+        </div>
+
+    </header>
+
+    <!-- ── Dummy sections ── -->
+    <section id="features" class="dummy-section">
+        <p>// section: Features</p>
+    </section>
+    <section id="pricing" class="dummy-section">
+        <p>// section: Pricing</p>
+    </section>
+    <section id="about" class="dummy-section">
+        <p>// section: About</p>
+    </section>
+    <section id="contact" class="dummy-section">
+        <p>// section: Contact</p>
+    </section>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const burgerBtn = document.getElementById('burger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('[data-link]');
+
+        // ── 1. Scroll: subtle opacity change ──
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // ── 2. Hamburger toggle ──
+        burgerBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            burgerBtn.classList.toggle('open', isOpen);
+        });
+
+        // ── 3. Active link on click ──
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.forEach(l => l.classList.remove('active'));
+                const href = link.getAttribute('href');
+                document.querySelectorAll(`[data-link][href="${href}"]`)
+                    .forEach(l => l.classList.add('active'));
+                mobileMenu.classList.remove('open');
+                burgerBtn.classList.remove('open');
+            });
+        });
+
+        // ── 4. Active link on scroll ──
+        const sections = document.querySelectorAll('section[id]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    document.querySelectorAll(`[data-link][href="#${entry.target.id}"]`)
+                        .forEach(l => l.classList.add('active'));
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(s => observer.observe(s));
+    </script>
+
+</body>
+
+</html>
